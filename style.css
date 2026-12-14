@@ -1,0 +1,286 @@
+
+/* ToDoアプリのデザイン */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background: white;
+  color: black;
+}
+
+.app {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.app-icon {
+  width: 32px;
+  height: 32px;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+
+.todo-form {
+  margin: 20px 0;
+}
+
+.todo-form label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.form-row {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.form-row input {
+  width: 230px;
+  max-width: 65%;
+}
+
+.todo-form select,
+.todo-form input[type="date"] {
+  display: block;
+  width: 240px;
+  max-width: 100%;
+  padding: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.calendar-section {
+  margin-top: 30px;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calendar-controls button {
+  cursor: pointer;
+  padding: 4px 12px;
+  font-size: 20px;
+}
+
+#calendar-month {
+  font-weight: bold;
+  min-width: 100px;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid #ccc;
+  border-left: 1px solid #ccc;
+}
+
+.calendar-weekday {
+  text-align: center;
+  font-weight: bold;
+  padding: 8px 2px;
+  background: #edf1f6;
+  border-right: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+}
+
+.calendar-weekday:nth-child(6) {
+  color: #2872bb;
+}
+
+.calendar-weekday:nth-child(7) {
+  color: #d04444;
+}
+
+/* カレンダーの日付マス */
+.calendar-day {
+  min-width: 0;
+  height: 110px;
+  padding: 5px;
+  border-right: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  box-sizing: border-box;
+  background: white;
+  overflow: hidden;
+}
+
+.calendar-day.other-month {
+  background: #f5f5f5;
+  color: #aaa;
+}
+
+.calendar-day.today {
+  background: #fff8e5;
+}
+
+.calendar-day.selected {
+  outline: 2px solid #345b8c;
+  outline-offset: -2px;
+}
+
+/* 日付の数字 */
+.calendar-date {
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+/* カレンダー内のToDo */
+.calendar-todo {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 3px 0;
+  padding: 3px 4px;
+  border: none;
+  border-radius: 3px;
+  background: #e5edfa;
+  color: #234b7b;
+  font-size: 11px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.calendar-todo:nth-of-type(2n) {
+  background: #e5f2e8;
+  color: #27613a;
+}
+
+.calendar-todo.completed {
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.calendar-more {
+  font-size: 11px;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-section .calendar-day {
+  cursor: pointer;
+}
+
+.section-heading {
+  margin-top: 24px;
+}
+
+.todo-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+.subject-heading {
+  font-size: 16px;
+  font-weight: bold;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  background-color: #e8eef7;
+  border-left: 4px solid #345b8c;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  padding: 4px 6px;
+}
+
+.todo-item input[type="checkbox"] {
+  flex-shrink: 0;
+}
+
+.todo-text {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.todo-date-label {
+  color: #666;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.completed .todo-text {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.delete-button {
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.empty-message {
+  color: #666;
+}
+
+footer {
+  margin-top: 32px;
+  font-size: 12px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+  body {
+    margin: 12px;
+  }
+
+  .calendar-day {
+    height: 95px;
+    padding: 3px;
+  }
+
+  .calendar-todo {
+    font-size: 9px;
+    padding: 2px;
+  }
+
+  .calendar-date {
+    font-size: 11px;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
+
+  .todo-date-label {
+    width: 100%;
+    margin-left: 26px;
+  }
+}
