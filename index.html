@@ -4,42 +4,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ToDo</title>
+  <meta name="theme-color" content="#f0f1f2">
+  <title>Schedule Manager</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
   <main class="app">
     <header class="app-header">
-      <img class="app-icon" src="image/notebook.svg" alt="メモ帳">
-      <h1>ToDo</h1>
+      <div class="header-icon">
+        <img class="app-icon" src="image/todo.svg" alt="">
+      </div>
+      <div>
+        <p class="header-subtitle">PERSONAL PLANNER</p>
+        <h1>Schedule Manager</h1>
+      </div>
     </header>
 
-    <form id="todo-form" class="todo-form">
-      <label for="todo-input">やること</label>
-      <div class="form-row">
-        <input id="todo-input" type="text" maxlength="100" required>
-        <button type="submit">追加</button>
+    <section class="panel form-panel">
+      <div class="panel-heading">
+        <div>
+          <p class="eyebrow">NEW SCHEDULE</p>
+          <h2>予定を追加</h2>
+        </div>
       </div>
 
-      <label for="todo-subject">教科</label>
-      <select id="todo-subject" required>
-        <option value="" disabled selected>教科を選択してください</option>
-        <option value="国語">国語</option>
-        <option value="数学">数学</option>
-        <option value="英語">英語</option>
-        <option value="理科">理科</option>
-        <option value="社会">社会</option>
-        <option value="その他">その他</option>
-      </select>
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input">内容・タイトル</label>
+        <textarea
+          id="todo-input"
+          rows="3"
+          placeholder="予定や課題の内容を入力してください"
+          required
+        ></textarea>
 
-      <label for="todo-date">日付</label>
-      <input id="todo-date" type="date" required>
-    </form>
+        <div class="form-fields">
+          <div class="field">
+            <label for="todo-type">種類</label>
+            <select id="todo-type" required>
+              <option value="課題">課題</option>
+              <option value="予定">予定</option>
+            </select>
+          </div>
 
-    <section class="calendar-section" aria-labelledby="calendar-heading">
+          <div class="field">
+            <label for="todo-category">分類</label>
+            <select id="todo-category" required>
+              <option value="学校">学校</option>
+              <option value="プライベート">プライベート</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field detail-field">
+          <label for="todo-detail">
+            詳細項目
+            <span class="optional-label">任意</span>
+          </label>
+          <input
+            id="todo-detail"
+            type="text"
+            maxlength="100"
+            placeholder="例：数学、映画、アルバイトなど"
+          >
+        </div>
+
+        <div class="form-fields">
+          <div class="field">
+            <label for="todo-date">日付</label>
+            <input id="todo-date" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="todo-time">
+              時間
+              <span class="optional-label">任意</span>
+            </label>
+            <input id="todo-time" type="time">
+          </div>
+        </div>
+
+        <button type="submit" class="primary-button">
+          ＋ 予定を追加
+        </button>
+      </form>
+    </section>
+
+    <section class="panel progress-panel" aria-labelledby="progress-heading">
+      <div class="progress-top">
+        <div>
+          <p class="eyebrow">COMPLETION RATE</p>
+          <h2 id="progress-heading">達成状況</h2>
+        </div>
+        <div class="progress-number">
+          <span id="progress-percent">0</span><small>%</small>
+        </div>
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        aria-label="予定の達成率"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        id="progress-bar"
+      >
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <p class="progress-caption" id="progress-caption">
+        0件中0件完了
+      </p>
+    </section>
+
+    <section class="calendar-section panel" aria-labelledby="calendar-heading">
       <div class="calendar-header">
-        <h2 id="calendar-heading">カレンダー</h2>
+        <div>
+          <p class="eyebrow">CALENDAR</p>
+          <h2 id="calendar-heading">カレンダー</h2>
+        </div>
+
         <div class="calendar-controls">
           <button type="button" id="prev-month" aria-label="前の月">‹</button>
           <span id="calendar-month"></span>
@@ -56,17 +141,62 @@
         <div class="calendar-weekday">土</div>
         <div class="calendar-weekday">日</div>
       </div>
-    </section>
 
-    <section class="todo-section" aria-labelledby="todo-heading">
-      <div class="section-heading">
-        <h2 id="todo-heading">一覧</h2>
+      <div class="calendar-legend">
+        <span><i class="legend-dot task-dot"></i>課題</span>
+        <span><i class="legend-dot event-dot"></i>予定</span>
       </div>
-      <ul id="todo-list" class="todo-list"></ul>
-      <p id="empty-message" class="empty-message">ToDoはありません。</p>
+
+      <p class="calendar-hint">
+        日付をクリックすると、その日の予定を入力できます。
+      </p>
     </section>
 
-    <footer>データはこのブラウザに保存されます。</footer>
+    <section class="todo-section panel" aria-labelledby="todo-heading">
+      <div class="list-header">
+        <div>
+          <p class="eyebrow">YOUR SCHEDULE</p>
+          <h2 id="todo-heading">予定一覧</h2>
+        </div>
+
+        <div class="view-switch" role="group" aria-label="表示期間">
+          <button
+            type="button"
+            id="daily-view"
+            class="view-button active"
+            aria-pressed="true"
+          >
+            デイリー
+          </button>
+          <button
+            type="button"
+            id="weekly-view"
+            class="view-button"
+            aria-pressed="false"
+          >
+            ウィークリー
+          </button>
+        </div>
+      </div>
+
+      <div class="list-period" id="list-period"></div>
+
+      <div class="category-legend">
+        <span><i class="legend-dot school-dot"></i>学校</span>
+        <span><i class="legend-dot private-dot"></i>プライベート</span>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <p id="empty-message" class="empty-message">
+        この期間に予定はありません。
+      </p>
+    </section>
+
+    <footer>
+      <p>Schedule Manager</p>
+      <p>データはこのブラウザ内に保存されます。</p>
+    </footer>
   </main>
 </body>
 </html>
